@@ -1,26 +1,130 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   RESOLU — "B Inmersiva" design system
+   Dark-default, light/dark themed via [data-theme] on <html>.
+   Raw vars switch per theme; @theme maps them to Tailwind utils.
+   ============================================================ */
+
+:root,
+[data-theme="light"] {
+  --bg: #f6f5ff;
+  --bg2: #eeecff;
+  --ink: #15132c;
+  --ink2: #52506c;
+  --ink3: #8b88a6;
+  --glass: rgba(255, 255, 255, 0.66);
+  --glassb: rgba(90, 70, 190, 0.14);
+  --line: rgba(90, 70, 190, 0.13);
+  --indigo: #4f46e5;
+  --violet: #7c3aed;
+  --green: #1aa85a;
+  --field: radial-gradient(110% 80% at 18% -8%, #e6e2ff 0%, #f0eeff 42%, #f6f5ff 100%);
+  --glow: rgba(124, 58, 237, 0.22);
+  --shadow: 0 24px 60px -26px rgba(70, 50, 170, 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+[data-theme="dark"] {
+  --bg: #08070f;
+  --bg2: #0d0c1a;
+  --ink: #f4f4fb;
+  --ink2: #a9a8c6;
+  --ink3: #6c6a8a;
+  --glass: rgba(255, 255, 255, 0.045);
+  --glassb: rgba(255, 255, 255, 0.10);
+  --line: rgba(255, 255, 255, 0.08);
+  --indigo: #8b91ff;
+  --violet: #b69bff;
+  --green: #36d27e;
+  --field: radial-gradient(110% 80% at 18% -8%, #251d63 0%, #120f30 42%, #08070f 100%);
+  --glow: rgba(124, 58, 237, 0.5);
+  --shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.75);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* Semantic colors mapped to the themed raw vars */
+  --color-canvas: var(--bg);
+  --color-canvas2: var(--bg2);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-ink3: var(--ink3);
+  --color-line: var(--line);
+  --color-glass: var(--glass);
+  --color-glassb: var(--glassb);
+  --color-brand: var(--indigo);
+  --color-accent: var(--violet);
+  --color-wa: var(--green);
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@keyframes floa { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+@keyframes flob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
+@keyframes pulse-soft { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
   }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background 0.35s ease, color 0.35s ease;
+  }
+  ::selection { background: var(--violet); color: #fff; }
+  h1, h2, h3 { letter-spacing: -0.025em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glassb);
+  }
+  .bg-field { background: var(--field); }
+  .bg-brand-grad { background-image: linear-gradient(92deg, var(--indigo), var(--violet)); }
+  .text-grad {
+    background-image: linear-gradient(92deg, var(--indigo), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-immersive { box-shadow: var(--shadow); }
+  .gcard { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .gcard:hover { transform: translateY(-4px); }
+}
+
+@layer utilities {
+  /* Soft radial glow blob (size/position via Tailwind on the element) */
+  .glow {
+    background: radial-gradient(circle, var(--glow), transparent 64%);
+    filter: blur(34px);
+    pointer-events: none;
+  }
+  .glow-white {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 64%);
+    filter: blur(24px);
+    pointer-events: none;
+  }
+  .fl { animation: floa 7s ease-in-out infinite; }
+  .fl2 { animation: flob 6s ease-in-out infinite; }
+  .pulse-soft { animation: pulse-soft 2.4s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
